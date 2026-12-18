@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/integrity-record.schema.json",
+  "title": "Integrity Record",
+  "type": "object",
+  "properties": {
+    "integrity_version": {
+      "const": "1.0"
+    },
+    "algorithm": {
+      "const": "SHA-256"
+    },
+    "encoding": {
+      "const": "base64url-nopad"
+    },
+    "value": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "canonicalization": {
+      "enum": [
+        "RFC8785",
+        "RAW"
+      ]
+    },
+    "hash_scope": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "integrity_version",
+    "algorithm",
+    "encoding",
+    "value",
+    "canonicalization",
+    "hash_scope"
+  ],
+  "additionalProperties": false
+}

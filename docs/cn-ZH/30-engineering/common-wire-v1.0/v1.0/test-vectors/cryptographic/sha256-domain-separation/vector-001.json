@@ -1,0 +1,18 @@
+{
+  "suite": "HXX-CW-DOMAIN-SEPARATION-PROPOSAL-1",
+  "status": "proposal-only; not part of confirmed Decision Baseline",
+  "domain_id": "hxx.common-wire.envelope.v1",
+  "domain_id_ascii_hex": "6878782e636f6d6d6f6e2d776972652e656e76656c6f70652e7631",
+  "payload_utf8": "{\"kind\":\"request\",\"wire_version\":\"1.0\"}",
+  "payload_hex": "7b226b696e64223a2272657175657374222c22776972655f76657273696f6e223a22312e30227d",
+  "framing": {
+    "magic_ascii": "HXX-CW-DOMAIN",
+    "magic_hex": "4858582d43572d444f4d41494e00",
+    "version_uint16_be": 1,
+    "domain_length_uint32_be": 27,
+    "payload_length_uint64_be": 39
+  },
+  "framed_input_hex": "4858582d43572d444f4d41494e0000010000001b6878782e636f6d6d6f6e2d776972652e656e76656c6f70652e763100000000000000277b226b696e64223a2272657175657374222c22776972655f76657273696f6e223a22312e30227d",
+  "sha256_hex": "9d393434959db307dca7175111c7f02b6a6596868a461d6547f66ac05dd9cea1",
+  "sha256_base64url_no_padding": "nTk0NJWdswfcpxdREcfwK2plloaKRh1lR_ZqwF3ZzqE"
+}

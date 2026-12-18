@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/envelope-base.schema.json",
+  "title": "Envelope Base",
+  "type": "object",
+  "properties": {
+    "wire_version": {
+      "const": "1.0"
+    },
+    "message_kind": {
+      "enum": [
+        "request",
+        "response",
+        "event"
+      ]
+    },
+    "message_id": {
+      "$ref": "identifier.schema.json"
+    },
+    "protocol_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,127}$"
+    },
+    "protocol_version": {
+      "$ref": "version.schema.json#/$defs/semver"
+    },
+    "schema_version": {
+      "$ref": "version.schema.json#/$defs/semver"
+    },
+    "message_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "$ref": "timestamp.schema.json"
+    },
+    "sender": {
+      "$ref": "subject-reference.schema.json"
+    },
+    "recipient": {
+      "$ref": "subject-reference.schema.json"
+    },
+    "correlation": {
+      "$ref": "correlation.schema.json"
+    },
+    "idempotency_key": {
+      "$ref": "identifier.schema.json"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "additionalProperties": true
+    },
+    "critical_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "wire_version",
+    "message_kind",
+    "message_id",
+    "protocol_id",
+    "protocol_version",
+    "schema_version",
+    "message_type",
+    "created_at"
+  ],
+  "dependentRequired": {
+    "critical_extensions": [
+      "extensions"
+    ]
+  }
+}

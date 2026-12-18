@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/request.schema.json",
+  "title": "Request Envelope",
+  "allOf": [
+    {
+      "$ref": "envelope-base.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_kind": {
+          "const": "request"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "payload"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

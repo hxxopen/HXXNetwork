@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/pagination.schema.json",
+  "title": "Pagination",
+  "type": "object",
+  "properties": {
+    "limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "next_cursor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "snapshot_id": {
+      "$ref": "identifier.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

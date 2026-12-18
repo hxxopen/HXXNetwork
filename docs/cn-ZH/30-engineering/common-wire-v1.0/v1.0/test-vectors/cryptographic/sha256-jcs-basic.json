@@ -1,0 +1,15 @@
+{
+  "suite": "HXX-CW-CRYPTO-SHA256-JCS-1",
+  "canonicalization": "RFC8785",
+  "input_json": {
+    "b": 2,
+    "a": 1
+  },
+  "canonical_json": "{\"a\":1,\"b\":2}",
+  "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+  "hash_algorithm": "SHA-256",
+  "digest_hex": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+  "digest_base64url_nopad": "QyWM_3g_5wNtikMDP4MK38YOwDc4JHNUisdCuIgpJ3c",
+  "digest_decoded_length": 32,
+  "note": "Basic deterministic fixture only; full RFC 8785 edge-case vectors and signature suite vectors remain to be added."
+}

@@ -1,0 +1,251 @@
+{
+  "suite_id": "HXX-CW-1.0-BASELINE",
+  "wire_version": "1.0",
+  "cases": [
+    {
+      "id": "CW-001",
+      "title": "Valid Request envelope",
+      "layer": "structural+semantic",
+      "expected": "pass",
+      "checks": [
+        "Valid Request envelope"
+      ],
+      "input": "valid/request.json"
+    },
+    {
+      "id": "CW-002",
+      "title": "Valid Response envelope",
+      "layer": "structural+semantic",
+      "expected": "pass",
+      "checks": [
+        "Valid Response envelope"
+      ],
+      "input": "valid/response.json"
+    },
+    {
+      "id": "CW-003",
+      "title": "Valid Event envelope",
+      "layer": "structural+semantic",
+      "expected": "pass",
+      "checks": [
+        "Valid Event envelope"
+      ],
+      "input": "valid/event.json"
+    },
+    {
+      "id": "CW-004",
+      "title": "Missing message_id",
+      "layer": "structural",
+      "expected": "reject",
+      "checks": [
+        "Missing message_id"
+      ],
+      "input": "inline",
+      "inline": "{\"wire_version\":\"1.0\",\"message_kind\":\"request\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{}}"
+    },
+    {
+      "id": "CW-005",
+      "title": "Unsupported wire_version",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Unsupported wire_version"
+      ],
+      "input": "inline",
+      "inline": "{\"wire_version\":\"2.0\",\"message_kind\":\"request\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{}}"
+    },
+    {
+      "id": "CW-006",
+      "title": "Invalid message_kind",
+      "layer": "structural",
+      "expected": "reject",
+      "checks": [
+        "Invalid message_kind"
+      ],
+      "input": "inline",
+      "inline": "{\"wire_version\":\"1.0\",\"message_kind\":\"command\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{}}"
+    },
+    {
+      "id": "CW-007",
+      "title": "Response has both result and error",
+      "layer": "structural",
+      "expected": "reject",
+      "checks": [
+        "Response has both result and error"
+      ],
+      "input": "invalid/response-both-result-and-error.json"
+    },
+    {
+      "id": "CW-008",
+      "title": "Response lacks causation_id",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Response lacks causation_id"
+      ],
+      "input": "invalid/response-missing-causation.json"
+    },
+    {
+      "id": "CW-009",
+      "title": "Event has idempotency_key",
+      "layer": "structural",
+      "expected": "reject",
+      "checks": [
+        "Event idempotency_key is rejected by event schema"
+      ],
+      "input": "inline",
+      "inline": "{\"wire_version\":\"1.0\",\"message_kind\":\"event\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.event\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{},\"idempotency_key\":\"idem\"}"
+    },
+    {
+      "id": "CW-010",
+      "title": "Unknown envelope property",
+      "layer": "structural",
+      "expected": "reject",
+      "checks": [
+        "Unknown envelope property"
+      ],
+      "input": "inline",
+      "inline": "{\"wire_version\":\"1.0\",\"message_kind\":\"event\",\"message_id\":\"msg_6\",\"protocol_id\":\"hxx.task\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"task.status_changed\",\"created_at\":\"2026-12-14T09:31:00Z\",\"payload\":{},\"unexpected_field\":true}"
+    },
+    {
+      "id": "CW-011",
+      "title": "Non-UTC timestamp",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Non-UTC timestamp"
+      ],
+      "input": "timestamp-invalid",
+      "value": "2026-12-15T12:00:00+01:00"
+    },
+    {
+      "id": "CW-012",
+      "title": "Leap-second timestamp",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Leap-second timestamp"
+      ],
+      "input": "timestamp-invalid",
+      "value": "2026-12-15T12:00:60Z"
+    },
+    {
+      "id": "CW-013",
+      "title": "More than 9 fractional digits",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "More than 9 fractional digits"
+      ],
+      "input": "timestamp-invalid",
+      "value": "2026-12-15T12:00:00.1234567891Z"
+    },
+    {
+      "id": "CW-014",
+      "title": "Impossible calendar date",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Impossible calendar date"
+      ],
+      "input": "timestamp-invalid",
+      "value": "2026-02-30T12:00:00Z"
+    },
+    {
+      "id": "CW-015",
+      "title": "Invalid SemVer",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "SemVer numeric prerelease identifier with leading zero is rejected"
+      ],
+      "input": "inline",
+      "value": "1.2.3-alpha.01",
+      "inline": "{\"wire_version\":\"1.0\",\"message_kind\":\"request\",\"message_id\":\"msg_15\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.2.3-alpha.01\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{}}"
+    },
+    {
+      "id": "CW-016",
+      "title": "Relative extension URI",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Relative extension URI"
+      ],
+      "input": "uri-invalid",
+      "value": "{\"wire_version\":\"1.0\",\"message_kind\":\"request\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{},\"critical_extensions\":[\"relative/path\"],\"extensions\":{}}"
+    },
+    {
+      "id": "CW-017",
+      "title": "Critical extension missing from extensions",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Critical extension missing from extensions"
+      ],
+      "input": "uri-invalid",
+      "value": "{\"wire_version\":\"1.0\",\"message_kind\":\"request\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{},\"critical_extensions\":[\"https://example.test/ext/missing\"],\"extensions\":{}}"
+    },
+    {
+      "id": "CW-018",
+      "title": "Unsupported critical extension",
+      "layer": "runtime",
+      "expected": "reject",
+      "checks": [
+        "listed critical extension is not in receiver supported set; reject processing"
+      ],
+      "input": "critical-unsupported",
+      "value": "https://example.test/ext/unsupported",
+      "runtime_fixture": {
+        "supported_extensions": []
+      }
+    },
+    {
+      "id": "CW-019",
+      "title": "Duplicate critical extension URI",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Duplicate critical extension URI"
+      ],
+      "input": "uri-invalid",
+      "value": "{\"wire_version\":\"1.0\",\"message_kind\":\"request\",\"message_id\":\"msg_1\",\"protocol_id\":\"hxx.test\",\"protocol_version\":\"1.0.0\",\"schema_version\":\"1.0.0\",\"message_type\":\"test.message\",\"created_at\":\"2026-12-15T12:00:00Z\",\"payload\":{},\"critical_extensions\":[\"https://example.test/ext/a\",\"https://example.test/ext/a\"],\"extensions\":{\"https://example.test/ext/a\":{}}}"
+    },
+    {
+      "id": "CW-020",
+      "title": "Valid SHA-256 Base64URL digest",
+      "layer": "semantic",
+      "expected": "pass",
+      "checks": [
+        "Valid SHA-256 Base64URL digest"
+      ],
+      "input": "integrity-valid",
+      "inline": "{\"integrity_version\":\"1.0\",\"algorithm\":\"SHA-256\",\"encoding\":\"base64url-nopad\",\"value\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"canonicalization\":\"RFC8785\",\"hash_scope\":\"domain-object\"}"
+    },
+    {
+      "id": "CW-021",
+      "title": "Digest decodes to non-32-byte value",
+      "layer": "semantic",
+      "expected": "reject",
+      "checks": [
+        "Digest decodes to non-32-byte value"
+      ],
+      "input": "integrity-invalid",
+      "inline": "{\"integrity_version\":\"1.0\",\"algorithm\":\"SHA-256\",\"encoding\":\"base64url-nopad\",\"value\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"canonicalization\":\"RFC8785\",\"hash_scope\":\"domain-object\"}"
+    },
+    {
+      "id": "CW-022",
+      "title": "Payload violates Protocol Profile schema",
+      "layer": "profile",
+      "expected": "reject",
+      "checks": [
+        "validate the fixture payload against the fixture Protocol Profile schema; reject"
+      ],
+      "input": "profile/schema-missing-required.json",
+      "fixture": "profile/schema-missing-required.json",
+      "profile_fixture": {
+        "schema": "../test-vectors/profile/schema-missing-required.json",
+        "payload": {}
+      }
+    }
+  ]
+}

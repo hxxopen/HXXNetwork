@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/extension.schema.json",
+  "title": "Extension Container",
+  "type": "object",
+  "properties": {
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "additionalProperties": true
+    },
+    "critical_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "uniqueItems": true
+    }
+  },
+  "dependentRequired": {
+    "critical_extensions": [
+      "extensions"
+    ]
+  },
+  "additionalProperties": false
+}

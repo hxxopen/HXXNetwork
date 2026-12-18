@@ -1,0 +1,16 @@
+{
+  "wire_version": "1.0",
+  "message_kind": "response",
+  "message_id": "msg_005",
+  "protocol_id": "hxx.task",
+  "protocol_version": "1.0",
+  "schema_version": "1.0",
+  "message_type": "task.submit.result",
+  "created_at": "2026-12-14T09:30:05Z",
+  "correlation": {
+    "correlation_id": "corr_001"
+  },
+  "result": {
+    "ok": true
+  }
+}

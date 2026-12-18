@@ -1,0 +1,13 @@
+{
+  "wire_version": "1.0",
+  "message_kind": "event",
+  "message_id": "evt_001",
+  "protocol_id": "hxx.task",
+  "protocol_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "message_type": "task.updated",
+  "created_at": "2026-12-15T12:00:02Z",
+  "payload": {
+    "state": "running"
+  }
+}

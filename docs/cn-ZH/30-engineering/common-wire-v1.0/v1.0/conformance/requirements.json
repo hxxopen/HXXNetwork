@@ -1,0 +1,10 @@
+{
+  "levels": {
+    "Structural": "Applicable Draft 2020-12 schemas and structural vectors pass.",
+    "Semantic": "Structural plus applicable timestamp, URI, SemVer, reference, integrity and extension checks pass.",
+    "Full": "Structural and Semantic plus applicable Runtime Profile tests pass."
+  },
+  "case_execution": "Every case in test-suite.json has an input fixture, expected outcome, layer, and executable harness. CW-018 declares a receiver capability fixture. CW-022 declares a Protocol Profile schema and payload fixture.",
+  "structural": "Draft 2020-12 schema validation must be offline and run against packaged schema/profile fixtures.",
+  "semantic": "Semantic cases execute reusable Common Wire validation rules using the concrete case input."
+}

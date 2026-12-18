@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/event.schema.json",
+  "title": "Event Envelope",
+  "allOf": [
+    {
+      "$ref": "envelope-base.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_kind": {
+          "const": "event"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "payload"
+      ],
+      "not": {
+        "required": [
+          "idempotency_key"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

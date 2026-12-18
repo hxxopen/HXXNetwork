@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/response.schema.json",
+  "title": "Response Envelope",
+  "allOf": [
+    {
+      "$ref": "envelope-base.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "message_kind": {
+          "const": "response"
+        },
+        "result": {
+          "type": "object"
+        },
+        "error": {
+          "$ref": "error.schema.json"
+        },
+        "correlation": {
+          "allOf": [
+            {
+              "$ref": "correlation.schema.json"
+            },
+            {
+              "type": "object",
+              "required": [
+                "causation_id"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "correlation"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "result"
+          ],
+          "not": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "required": [
+            "error"
+          ],
+          "not": {
+            "required": [
+              "result"
+            ]
+          }
+        }
+      ],
+      "not": {
+        "required": [
+          "idempotency_key"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

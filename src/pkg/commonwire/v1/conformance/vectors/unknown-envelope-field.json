@@ -1,0 +1,12 @@
+{
+  "wire_version": "1.0",
+  "message_kind": "event",
+  "message_id": "msg_006",
+  "protocol_id": "hxx.task",
+  "protocol_version": "1.0",
+  "schema_version": "1.0",
+  "message_type": "task.status_changed",
+  "created_at": "2026-12-14T09:31:00Z",
+  "payload": {},
+  "unexpected_field": true
+}

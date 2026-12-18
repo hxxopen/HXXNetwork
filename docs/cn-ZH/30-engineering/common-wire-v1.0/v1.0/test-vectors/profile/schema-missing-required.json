@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/test/profile-required-v1.json",
+  "type": "object",
+  "required": [
+    "required_field"
+  ],
+  "properties": {
+    "required_field": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

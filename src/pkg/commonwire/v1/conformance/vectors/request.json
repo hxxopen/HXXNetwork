@@ -1,0 +1,17 @@
+{
+  "wire_version": "1.0",
+  "message_kind": "request",
+  "message_id": "msg_001",
+  "protocol_id": "hxx.task",
+  "protocol_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "message_type": "task.submit",
+  "created_at": "2026-12-15T12:00:00Z",
+  "sender": {
+    "type": "agent",
+    "id": "agent_alice"
+  },
+  "payload": {
+    "task": "demo"
+  }
+}

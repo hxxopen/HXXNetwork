@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/object-reference.schema.json",
+  "title": "Object Reference",
+  "type": "object",
+  "properties": {
+    "object_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_id": {
+      "$ref": "identifier.schema.json"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "object_hash": {
+      "$ref": "integrity-record.schema.json"
+    }
+  },
+  "required": [
+    "object_type",
+    "object_id"
+  ],
+  "dependentRequired": {
+    "object_hash": [
+      "object_version"
+    ]
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,139 @@
+{
+  "suite": "HXX-CW-JCS-INTEROP-1",
+  "source": "RFC 8785 Appendix B number serialization samples; additional property/string cases are local fixtures",
+  "number_cases": [
+    {
+      "ieee754_binary64_hex": "0000000000000000",
+      "expected_json_number": "0"
+    },
+    {
+      "ieee754_binary64_hex": "8000000000000000",
+      "expected_json_number": "0"
+    },
+    {
+      "ieee754_binary64_hex": "0000000000000001",
+      "expected_json_number": "5e-324"
+    },
+    {
+      "ieee754_binary64_hex": "8000000000000001",
+      "expected_json_number": "-5e-324"
+    },
+    {
+      "ieee754_binary64_hex": "7fefffffffffffff",
+      "expected_json_number": "1.7976931348623157e+308"
+    },
+    {
+      "ieee754_binary64_hex": "ffefffffffffffff",
+      "expected_json_number": "-1.7976931348623157e+308"
+    },
+    {
+      "ieee754_binary64_hex": "4340000000000000",
+      "expected_json_number": "9007199254740992"
+    },
+    {
+      "ieee754_binary64_hex": "c340000000000000",
+      "expected_json_number": "-9007199254740992"
+    },
+    {
+      "ieee754_binary64_hex": "4430000000000000",
+      "expected_json_number": "295147905179352830000"
+    },
+    {
+      "ieee754_binary64_hex": "44b52d02c7e14af5",
+      "expected_json_number": "9.999999999999997e+22"
+    },
+    {
+      "ieee754_binary64_hex": "44b52d02c7e14af6",
+      "expected_json_number": "1e+23"
+    },
+    {
+      "ieee754_binary64_hex": "44b52d02c7e14af7",
+      "expected_json_number": "1.0000000000000001e+23"
+    },
+    {
+      "ieee754_binary64_hex": "444b1ae4d6e2ef4e",
+      "expected_json_number": "999999999999999700000"
+    },
+    {
+      "ieee754_binary64_hex": "444b1ae4d6e2ef4f",
+      "expected_json_number": "999999999999999900000"
+    },
+    {
+      "ieee754_binary64_hex": "444b1ae4d6e2ef50",
+      "expected_json_number": "1e+21"
+    },
+    {
+      "ieee754_binary64_hex": "3eb0c6f7a0b5ed8c",
+      "expected_json_number": "9.999999999999997e-7"
+    },
+    {
+      "ieee754_binary64_hex": "3eb0c6f7a0b5ed8d",
+      "expected_json_number": "0.000001"
+    },
+    {
+      "ieee754_binary64_hex": "41b3de4355555553",
+      "expected_json_number": "333333333.3333332"
+    },
+    {
+      "ieee754_binary64_hex": "41b3de4355555554",
+      "expected_json_number": "333333333.33333325"
+    },
+    {
+      "ieee754_binary64_hex": "41b3de4355555555",
+      "expected_json_number": "333333333.3333333"
+    },
+    {
+      "ieee754_binary64_hex": "41b3de4355555556",
+      "expected_json_number": "333333333.3333334"
+    },
+    {
+      "ieee754_binary64_hex": "41b3de4355555557",
+      "expected_json_number": "333333333.33333343"
+    },
+    {
+      "ieee754_binary64_hex": "becbf647612f3696",
+      "expected_json_number": "-0.0000033333333333333333"
+    },
+    {
+      "ieee754_binary64_hex": "43143ff3c1cb0959",
+      "expected_json_number": "1424953923781206.2"
+    }
+  ],
+  "canonical_cases": [
+    {
+      "id": "property-order-ascii",
+      "input": {
+        "z": 1,
+        "a": 2,
+        "m": 3
+      },
+      "expected": "{\"a\":2,\"m\":3,\"z\":1}"
+    },
+    {
+      "id": "string-escaping",
+      "input": {
+        "s": "quote:\" slash:/ backslash:\\ newline:\n tab:\t control:\u0001"
+      },
+      "expected": "{\"s\":\"quote:\\\" slash:/ backslash:\\\\ newline:\\n tab:\\t control:\\u0001\"}"
+    },
+    {
+      "id": "unicode-preservation-no-normalization",
+      "input": {
+        "nfc": "é",
+        "nfd": "é",
+        "emoji": "😀",
+        "currency": "€"
+      },
+      "expected": "{\"currency\":\"€\",\"emoji\":\"😀\",\"nfc\":\"é\",\"nfd\":\"é\"}"
+    },
+    {
+      "id": "utf16-property-sort",
+      "input": {
+        "𐀀": 1,
+        "": 2,
+        "a": 3
+      },
+      "expected": "{\"a\":3,\"𐀀\":1,\"\":2}"
+    }
+  ]
+}

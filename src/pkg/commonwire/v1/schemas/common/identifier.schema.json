@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/identifier.schema.json",
+  "title": "Identifier",
+  "type": "string",
+  "minLength": 1,
+  "maxLength": 512,
+  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~:-]*$"
+}

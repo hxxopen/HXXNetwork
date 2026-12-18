@@ -1,0 +1,35 @@
+{
+  "status": "profile-scoped interoperability fixture; signing container shape is not added to Common Wire base schema",
+  "algorithm": "Ed25519",
+  "excluded_top_level_member": "signature",
+  "covered_object": {
+    "wire_version": "1.0",
+    "message_type": "request",
+    "message_id": "msg-cw-crypto-001",
+    "created_at": "2026-12-15T12:00:00Z",
+    "signature_context": {
+      "algorithm": "Ed25519",
+      "key_id": "test-key-rfc8032-1"
+    },
+    "payload": {
+      "operation": "health.check",
+      "arguments": {
+        "verbose": false
+      }
+    }
+  },
+  "canonical_jcs_utf8": "{\"created_at\":\"2026-12-15T12:00:00Z\",\"message_id\":\"msg-cw-crypto-001\",\"message_type\":\"request\",\"payload\":{\"arguments\":{\"verbose\":false},\"operation\":\"health.check\"},\"signature_context\":{\"algorithm\":\"Ed25519\",\"key_id\":\"test-key-rfc8032-1\"},\"wire_version\":\"1.0\"}",
+  "canonical_jcs_hex": "7b22637265617465645f6174223a22323032362d31322d31355431323a30303a30305a222c226d6573736167655f6964223a226d73672d63772d63727970746f2d303031222c226d6573736167655f74797065223a2272657175657374222c227061796c6f6164223a7b22617267756d656e7473223a7b22766572626f7365223a66616c73657d2c226f7065726174696f6e223a226865616c74682e636865636b227d2c227369676e61747572655f636f6e74657874223a7b22616c676f726974686d223a2245643235353139222c226b65795f6964223a22746573742d6b65792d726663383033322d31227d2c22776972655f76657273696f6e223a22312e30227d",
+  "domain_id": "hxx.common-wire.envelope-signature.v1",
+  "signing_input_hex": "4858582d43572d444f4d41494e000001000000256878782e636f6d6d6f6e2d776972652e656e76656c6f70652d7369676e61747572652e763100000000000001037b22637265617465645f6174223a22323032362d31322d31355431323a30303a30305a222c226d6573736167655f6964223a226d73672d63772d63727970746f2d303031222c226d6573736167655f74797065223a2272657175657374222c227061796c6f6164223a7b22617267756d656e7473223a7b22766572626f7365223a66616c73657d2c226f7065726174696f6e223a226865616c74682e636865636b227d2c227369676e61747572655f636f6e74657874223a7b22616c676f726974686d223a2245643235353139222c226b65795f6964223a22746573742d6b65792d726663383033322d31227d2c22776972655f76657273696f6e223a22312e30227d",
+  "signature_hex": "b6a92a36d6c727bb82270df6dd719ecc891a4aee11c743c2f2804c78bb9a83021732df77a3fd8c23acbb26b2d898fb95b64caf739aa46f921099fccfaa0faf0d",
+  "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "verification_expectation": "valid",
+  "negative_tests": [
+    "change payload.operation => invalid",
+    "change signature_context.key_id => invalid",
+    "change signature bytes => invalid",
+    "change public key => invalid",
+    "reorder source JSON properties without changing parsed object => still valid"
+  ]
+}

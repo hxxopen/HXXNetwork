@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.hxx.network/common/v1.0/correlation.schema.json",
+  "title": "Correlation",
+  "type": "object",
+  "properties": {
+    "correlation_id": {
+      "$ref": "identifier.schema.json"
+    },
+    "causation_id": {
+      "$ref": "identifier.schema.json"
+    },
+    "parent_id": {
+      "$ref": "identifier.schema.json"
+    }
+  },
+  "minProperties": 1,
+  "additionalProperties": false
+}

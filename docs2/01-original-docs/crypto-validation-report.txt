@@ -1,0 +1,70 @@
+HXX Common Wire v1.0 Crypto Review Rev3
+JCS engine: ECMAScript/V8 via Node.js; crypto: Python cryptography; independent Ed25519 verifier: OpenSSL
+------------------------------------------------------------------------
+PASS   JCS canonical property-order-ascii
+PASS   JCS canonical string-escaping
+PASS   JCS canonical unicode-preservation-no-normalization
+PASS   JCS canonical utf16-property-sort
+PASS   JCS number 0000000000000000
+PASS   JCS number 8000000000000000
+PASS   JCS number 0000000000000001
+PASS   JCS number 8000000000000001
+PASS   JCS number 7fefffffffffffff
+PASS   JCS number ffefffffffffffff
+PASS   JCS number 4340000000000000
+PASS   JCS number c340000000000000
+PASS   JCS number 4430000000000000
+PASS   JCS number 44b52d02c7e14af5
+PASS   JCS number 44b52d02c7e14af6
+PASS   JCS number 44b52d02c7e14af7
+PASS   JCS number 444b1ae4d6e2ef4e
+PASS   JCS number 444b1ae4d6e2ef4f
+PASS   JCS number 444b1ae4d6e2ef50
+PASS   JCS number 3eb0c6f7a0b5ed8c
+PASS   JCS number 3eb0c6f7a0b5ed8d
+PASS   JCS number 41b3de4355555553
+PASS   JCS number 41b3de4355555554
+PASS   JCS number 41b3de4355555555
+PASS   JCS number 41b3de4355555556
+PASS   JCS number 41b3de4355555557
+PASS   JCS number becbf647612f3696
+PASS   JCS number 43143ff3c1cb0959
+PASS   JCS rejects NaN/Infinity binary64
+PASS   SHA-256 domain-separation proposal vector
+PASS   RFC 8032 Ed25519 Test 1 sign/verify and tamper rejection
+PASS   Envelope profile fixture signature verification/tamper rejection
+PASS   OpenSSL independent RFC 8032 Ed25519 verification
+------------------------------------------------------------------------
+RESULT: 33/33 checks passed
+LIMITATION: only one JCS implementation is exercised; independent JCS cross-implementation remains outstanding.
+LIMITATION: domain-separation framing and envelope signature format are proposals, not confirmed baseline.
+
+
+COMMON WIRE STRUCTURAL/SEMANTIC CONFORMANCE
+SCHEMA: PASS: Draft 2020-12 meta-schema validation and local registry built
+PASS CW-001
+PASS CW-002
+PASS CW-003
+PASS CW-004 — missing required field rejected
+PASS CW-006 — invalid message kind rejected
+PASS CW-007 — result/error mutual exclusion enforced
+PASS CW-009 — event idempotency key rejected
+PASS CW-010 — closed envelope rejects unknown property
+PASS CW-008 — response causation_id required
+PASS CW-005 — unsupported wire version rejected
+PASS CW-011 — non-UTC rejected
+PASS CW-012 — leap second rejected
+PASS CW-013 — 10 fractional digits rejected
+PASS CW-014 — impossible calendar date rejected
+PASS CW-015 — SemVer leading zero rejected
+PASS CW-016 — relative URI rejected
+PASS CW-017 — critical extension membership enforced
+PASS CW-018 — unsupported critical extension rejected by capability fixture
+PASS CW-019 — duplicate critical URI detected
+PASS CW-020 — SHA-256 digest is 32 bytes / 43 Base64URL chars
+PASS CW-021 — non-32-byte digest rejected
+PASS CW-022 — profile-required payload field rejected
+PASS CW-REF — 20 refs checked; 0 unresolved
+PASS CW-JSON — 25 JSON files parsed
+PASS CW-SCHEMA-ID — 14 unique schema IDs
+SUMMARY: 25/25 checks passed; 0 failed.
